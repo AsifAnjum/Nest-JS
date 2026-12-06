@@ -1,4 +1,5 @@
 import { Test, TestingModule } from '@nestjs/testing';
+import { UsersService } from '../users/providers/users.service.js';
 import { PostsController } from './posts.controller.js';
 import { PostsService } from './providers/posts.service.js';
 
@@ -8,7 +9,7 @@ describe('PostsController', () => {
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
       controllers: [PostsController],
-      providers: [PostsService],
+      providers: [PostsService, UsersService],
     }).compile();
 
     controller = module.get<PostsController>(PostsController);
@@ -20,8 +21,16 @@ describe('PostsController', () => {
 
   it('returns posts for a user', () => {
     expect(controller.getPosts(1)).toEqual([
-      { userId: 1, title: 'Test Title', content: 'Test Content' },
-      { userId: 1, title: 'Test Title 2', content: 'Test Content 2' },
+      {
+        user: { id: 1, firstName: 'Alice', email: 'alice@doe.com' },
+        title: 'Test Title',
+        content: 'Test Content',
+      },
+      {
+        user: { id: 1, firstName: 'Alice', email: 'alice@doe.com' },
+        title: 'Test Title 2',
+        content: 'Test Content 2',
+      },
     ]);
   });
 
