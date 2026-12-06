@@ -1,17 +1,18 @@
 import {
   Body,
   Controller,
-  DefaultValuePipe,
   Get,
   Headers,
   Ip,
   Param,
-  ParseIntPipe,
+  Patch,
   Post,
   Query,
-  ValidationPipe,
 } from '@nestjs/common';
 import { CreateUserDto } from './dtos/create-user.dto.js';
+import { GetUserParamDto } from './dtos/get-user-param.dto.js';
+import { GetUsersDto } from './dtos/get-users.dto.js';
+import { PatchUserDto } from './dtos/patch-user.dto.js';
 
 @Controller('users')
 export class UsersController {
@@ -28,17 +29,12 @@ export class UsersController {
    * /users?limit=10&page=2 -> returns page 2 with limit of pagination 10
    */
   @Get('/')
-  public getAllUsers(
-    @Query('limit', new DefaultValuePipe(10), ParseIntPipe) limit: number,
-    @Query('page', new DefaultValuePipe(1), ParseIntPipe) page: number,
-  ) {
-    return `Users hit Limit:${limit} page:${page}`;
-    {
-    }
+  public getAllUsers(@Query() query: GetUsersDto) {
+    return `Users hit Limit:${query.limit} page:${query.page}`;
   }
   @Get(':id')
-  public getUser(@Param('id', ParseIntPipe) id: number) {
-    return `Get User by ID ${id}`;
+  public getUser(@Param() params: GetUserParamDto) {
+    return `Get User by ID ${params.id}`;
   }
 
   @Post('/')
@@ -50,5 +46,10 @@ export class UsersController {
     console.log(headers);
     console.log(ip);
     return `User post method hit ${JSON.stringify(request)}`;
+  }
+
+  @Patch()
+  public updateUser(@Body() patchUserDto: PatchUserDto) {
+    return patchUserDto;
   }
 }
