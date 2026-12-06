@@ -3,6 +3,7 @@ import { Test, TestingModule } from '@nestjs/testing';
 import { GetUserParamDto } from './dtos/get-user-param.dto.js';
 import { GetUsersDto } from './dtos/get-users.dto.js';
 import { PatchUserDto } from './dtos/patch-user.dto.js';
+import { UsersService } from './providers/users.service.js';
 import { UsersController } from './users.controller.js';
 
 describe('UsersController', () => {
@@ -16,6 +17,7 @@ describe('UsersController', () => {
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
       controllers: [UsersController],
+      providers: [UsersService],
     }).compile();
 
     controller = module.get<UsersController>(UsersController);
@@ -30,7 +32,10 @@ describe('UsersController', () => {
 
       expect(dto.limit).toBe(10);
       expect(dto.page).toBe(1);
-      expect(controller.getAllUsers(dto)).toBe('Users hit Limit:10 page:1');
+      expect(controller.getAllUsers(dto)).toEqual([
+        { firstName: 'John', email: 'john@doe.com' },
+        { firstName: 'Alice', email: 'alice@doe.com' },
+      ]);
     });
 
     it('transforms string query values into numbers', async () => {
@@ -41,7 +46,10 @@ describe('UsersController', () => {
 
       expect(dto.limit).toBe(20);
       expect(dto.page).toBe(2);
-      expect(controller.getAllUsers(dto)).toBe('Users hit Limit:20 page:2');
+      expect(controller.getAllUsers(dto)).toEqual([
+        { firstName: 'John', email: 'john@doe.com' },
+        { firstName: 'Alice', email: 'alice@doe.com' },
+      ]);
     });
 
     it('rejects invalid pagination query values', async () => {
@@ -62,7 +70,11 @@ describe('UsersController', () => {
       )) as GetUserParamDto;
 
       expect(params.id).toBe(1234);
-      expect(controller.getUser(params)).toBe('Get User by ID 1234');
+      expect(controller.getUser(params)).toEqual({
+        id: 1234,
+        firstName: 'Alice',
+        email: 'alice@doe.com',
+      });
     });
 
     it('rejects non-integer id param', async () => {

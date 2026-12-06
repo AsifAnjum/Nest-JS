@@ -13,9 +13,11 @@ import { CreateUserDto } from './dtos/create-user.dto.js';
 import { GetUserParamDto } from './dtos/get-user-param.dto.js';
 import { GetUsersDto } from './dtos/get-users.dto.js';
 import { PatchUserDto } from './dtos/patch-user.dto.js';
+import { UsersService } from './providers/users.service.js';
 
 @Controller('users')
 export class UsersController {
+  constructor(private readonly userService: UsersService) {}
   /**
    * Final Endpoint = /users/{id}?limit=10&page=1
    * Param id - optional, integer, cannot have a default value
@@ -30,11 +32,11 @@ export class UsersController {
    */
   @Get('/')
   public getAllUsers(@Query() query: GetUsersDto) {
-    return `Users hit Limit:${query.limit} page:${query.page}`;
+    return this.userService.findAll(query);
   }
   @Get(':id')
   public getUser(@Param() params: GetUserParamDto) {
-    return `Get User by ID ${params.id}`;
+    return this.userService.findOneById(params.id);
   }
 
   @Post('/')
