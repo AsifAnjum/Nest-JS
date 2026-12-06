@@ -18,7 +18,11 @@ import { PostStatus } from '../enums/post-status.enum.js';
 import { PostType } from '../enums/post-type.enum.js';
 import { CreatePostMetaOptionsDto } from './create-post-meta-options.dto.js';
 
+/**
+ * DTO for creating a new blog post
+ */
 export class CreatePostDto {
+  /** Title of the blog post (4–512 chars) */
   @ApiProperty({
     description: 'Title of the blog post',
     example: 'This is a title',
@@ -31,6 +35,7 @@ export class CreatePostDto {
   @IsNotEmpty()
   title: string;
 
+  /** Type of post (post, page, story, series) */
   @ApiProperty({
     enum: PostType,
     description: "Possible values: 'post', 'page', 'story', 'series'",
@@ -40,6 +45,7 @@ export class CreatePostDto {
   @IsNotEmpty()
   postType: PostType;
 
+  /** URL-friendly lowercase hyphenated slug */
   @ApiProperty({
     description: "URL-friendly slug, e.g. 'my-url'",
     example: 'my-blog-post',
@@ -54,6 +60,7 @@ export class CreatePostDto {
   })
   slug: string;
 
+  /** Publication status of the post */
   @ApiProperty({
     enum: PostStatus,
     description: "Possible values: 'draft', 'scheduled', 'review', 'published'",
@@ -63,6 +70,7 @@ export class CreatePostDto {
   @IsNotEmpty()
   status: PostStatus;
 
+  /** Optional post body content */
   @ApiPropertyOptional({
     description: 'Content of the post',
     example: 'The post content',
@@ -71,6 +79,7 @@ export class CreatePostDto {
   @IsOptional()
   content?: string;
 
+  /** Optional serialized JSON-LD schema */
   @ApiPropertyOptional({
     description: 'Serialized JSON schema object',
     example: '{"@context":"https://schema.org","@type":"Person"}',
@@ -79,6 +88,7 @@ export class CreatePostDto {
   @IsJSON()
   schema?: string;
 
+  /** Optional featured image URL */
   @ApiPropertyOptional({
     description: 'Featured image URL for the blog post',
     example: 'https://example.com/images/featured.jpg',
@@ -89,6 +99,7 @@ export class CreatePostDto {
   @MaxLength(1024)
   featuredImageUrl?: string;
 
+  /** Optional publication date */
   @ApiPropertyOptional({
     description: 'The date on which the blog post is published',
     example: '2026-12-06T12:00:00.000Z',
@@ -98,6 +109,7 @@ export class CreatePostDto {
   @IsDate()
   publishOn?: Date;
 
+  /** Optional array of tag strings */
   @ApiPropertyOptional({
     description: 'Array of tags passed as string values',
     example: ['nestjs', 'typescript'],
@@ -109,6 +121,7 @@ export class CreatePostDto {
   @MinLength(3, { each: true })
   tags?: string[];
 
+  /** Optional array of key-value meta options */
   @ApiPropertyOptional({
     description: 'Array of meta option key-value pairs',
     type: [CreatePostMetaOptionsDto],

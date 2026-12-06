@@ -9,7 +9,11 @@ import {
   MinLength,
 } from 'class-validator';
 
+/**
+ * DTO for creating a new user
+ */
 export class CreateUserDto {
+  /** User first name (3–96 chars) */
   @ApiProperty({
     description: 'User first name',
     example: 'John',
@@ -22,6 +26,7 @@ export class CreateUserDto {
   @MaxLength(96, { message: 'First name cannot exceed 96 characters' })
   firstName: string;
 
+  /** Optional user last name (3–96 chars) */
   @ApiPropertyOptional({
     description: 'User last name',
     example: 'Doe',
@@ -34,6 +39,7 @@ export class CreateUserDto {
   @MaxLength(96, { message: 'Last name cannot exceed 96 characters' })
   lastName?: string;
 
+  /** User email address */
   @ApiProperty({
     description: 'User email address',
     example: 'john@doe.com',
@@ -42,6 +48,7 @@ export class CreateUserDto {
   @IsNotEmpty()
   email: string;
 
+  /** User password (4–32 chars, must include letter, number, and special char) */
   @ApiProperty({
     description:
       'Password (4-32 chars, must include a letter, number, and special character)',

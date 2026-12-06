@@ -12,11 +12,20 @@ import { PostsService } from './providers/posts.service.js';
 import { CreatePostDto } from './dtos/create-post.dto.js';
 import { PatchPostDto } from './dtos/patch-post.dto.js';
 
+/**
+ * Controller handling blog post endpoints
+ */
 @Controller('posts')
 @ApiTags('Posts')
 export class PostsController {
+  /**
+   * Injects PostsService
+   */
   constructor(private readonly postsService: PostsService) {}
 
+  /**
+   * Fetch posts, optionally filtered by user ID
+   */
   @Get('{/:userId}')
   @ApiOperation({ summary: 'Fetch posts, optionally filtered by user ID' })
   @ApiParam({
@@ -33,6 +42,9 @@ export class PostsController {
     return this.postsService.findAllPostByAUser(userId);
   }
 
+  /**
+   * Create a new blog post
+   */
   @Post()
   @ApiOperation({ summary: 'Create a new blog post' })
   @ApiResponse({
@@ -44,6 +56,9 @@ export class PostsController {
     return this.postsService.createPost(body);
   }
 
+  /**
+   * Update an existing blog post
+   */
   @Patch()
   @ApiOperation({ summary: 'Update an existing blog post' })
   @ApiResponse({

@@ -16,9 +16,15 @@ import { PatchUserDto } from './dtos/patch-user.dto.js';
 import { UsersService } from './providers/users.service.js';
 import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 
+/**
+ * Controller handling user CRUD endpoints
+ */
 @Controller('users')
 @ApiTags('Users')
 export class UsersController {
+  /**
+   * Injects UsersService
+   */
   constructor(private readonly userService: UsersService) {}
   /**
    * Final Endpoint = /users/{id}?limit=10&page=1
@@ -41,6 +47,9 @@ export class UsersController {
   public getAllUsers(@Query() query: GetUsersDto) {
     return this.userService.findAll(query);
   }
+  /**
+   * Fetch a single user by ID
+   */
   @Get(':id')
   @ApiOperation({ summary: 'Fetch a single user by ID' })
   @ApiResponse({ status: 200, description: 'User fetched successfully' })
@@ -48,6 +57,9 @@ export class UsersController {
     return this.userService.findOneById(params.id);
   }
 
+  /**
+   * Create a new user
+   */
   @Post('/')
   @ApiOperation({ summary: 'Create a new user' })
   @ApiResponse({ status: 201, description: 'User created successfully' })
@@ -61,6 +73,9 @@ export class UsersController {
     return `User post method hit ${JSON.stringify(request)}`;
   }
 
+  /**
+   * Partially update an existing user
+   */
   @Patch()
   @ApiOperation({ summary: 'Update an existing user' })
   @ApiResponse({ status: 200, description: 'User updated successfully' })

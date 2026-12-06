@@ -1,0 +1,19 @@
+{
+  "$schema": "https://typedoc.org/schema.json",
+  "name": "NestJS Intro API",
+  "entryPointStrategy": "expand",
+  "entryPoints": ["src"],
+  "exclude": ["**/*.spec.ts", "src/main.ts"],
+  "tsconfig": "tsconfig.build.json",
+  "out": "docs",
+  "readme": "README.md",
+  "disableSources": true,
+  "includeVersion": true,
+  "categorizeByGroup": true,
+  "excludePrivate": false,
+  "excludeProtected": false,
+  "navigation": {
+    "includeCategories": true,
+    "includeGroups": true
+  }
+}
