@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { UsersService } from '../../users/providers/users.service.js';
+import { CreatePostDto } from '../dtos/create-post.dto.js';
 
 @Injectable()
 export class PostsService {
@@ -20,5 +21,13 @@ export class PostsService {
         content: 'Test Content 2',
       },
     ];
+  }
+
+  public createPost(post: CreatePostDto) {
+    return {
+      ...post,
+      id: 1,
+      createdAt: new Date(),
+    };
   }
 }

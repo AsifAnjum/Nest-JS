@@ -1,0 +1,121 @@
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { Type } from 'class-transformer';
+import {
+  IsArray,
+  IsDate,
+  IsEnum,
+  IsJSON,
+  IsNotEmpty,
+  IsOptional,
+  IsString,
+  IsUrl,
+  Matches,
+  MaxLength,
+  MinLength,
+  ValidateNested,
+} from 'class-validator';
+import { PostStatus } from '../enums/post-status.enum.js';
+import { PostType } from '../enums/post-type.enum.js';
+import { CreatePostMetaOptionsDto } from './create-post-meta-options.dto.js';
+
+export class CreatePostDto {
+  @ApiProperty({
+    description: 'Title of the blog post',
+    example: 'This is a title',
+    minLength: 4,
+    maxLength: 512,
+  })
+  @IsString()
+  @MinLength(4)
+  @MaxLength(512)
+  @IsNotEmpty()
+  title: string;
+
+  @ApiProperty({
+    enum: PostType,
+    description: "Possible values: 'post', 'page', 'story', 'series'",
+    example: PostType.POST,
+  })
+  @IsEnum(PostType)
+  @IsNotEmpty()
+  postType: PostType;
+
+  @ApiProperty({
+    description: "URL-friendly slug, e.g. 'my-url'",
+    example: 'my-blog-post',
+    maxLength: 256,
+  })
+  @IsString()
+  @MaxLength(256)
+  @IsNotEmpty()
+  @Matches(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, {
+    message:
+      'A slug should be all small letters and uses only "-" and without spaces. For example "my-url"',
+  })
+  slug: string;
+
+  @ApiProperty({
+    enum: PostStatus,
+    description: "Possible values: 'draft', 'scheduled', 'review', 'published'",
+    example: PostStatus.DRAFT,
+  })
+  @IsEnum(PostStatus)
+  @IsNotEmpty()
+  status: PostStatus;
+
+  @ApiPropertyOptional({
+    description: 'Content of the post',
+    example: 'The post content',
+  })
+  @IsString()
+  @IsOptional()
+  content?: string;
+
+  @ApiPropertyOptional({
+    description: 'Serialized JSON schema object',
+    example: '{"@context":"https://schema.org","@type":"Person"}',
+  })
+  @IsOptional()
+  @IsJSON()
+  schema?: string;
+
+  @ApiPropertyOptional({
+    description: 'Featured image URL for the blog post',
+    example: 'https://example.com/images/featured.jpg',
+    maxLength: 1024,
+  })
+  @IsOptional()
+  @IsUrl()
+  @MaxLength(1024)
+  featuredImageUrl?: string;
+
+  @ApiPropertyOptional({
+    description: 'The date on which the blog post is published',
+    example: '2026-12-06T12:00:00.000Z',
+  })
+  @IsOptional()
+  @Type(() => Date)
+  @IsDate()
+  publishOn?: Date;
+
+  @ApiPropertyOptional({
+    description: 'Array of tags passed as string values',
+    example: ['nestjs', 'typescript'],
+    type: [String],
+  })
+  @IsOptional()
+  @IsArray()
+  @IsString({ each: true })
+  @MinLength(3, { each: true })
+  tags?: string[];
+
+  @ApiPropertyOptional({
+    description: 'Array of meta option key-value pairs',
+    type: [CreatePostMetaOptionsDto],
+  })
+  @IsOptional()
+  @IsArray()
+  @ValidateNested({ each: true })
+  @Type(() => CreatePostMetaOptionsDto)
+  metaOptions?: CreatePostMetaOptionsDto[];
+}
