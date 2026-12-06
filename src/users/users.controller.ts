@@ -14,8 +14,10 @@ import { GetUserParamDto } from './dtos/get-user-param.dto.js';
 import { GetUsersDto } from './dtos/get-users.dto.js';
 import { PatchUserDto } from './dtos/patch-user.dto.js';
 import { UsersService } from './providers/users.service.js';
+import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 
 @Controller('users')
+@ApiTags('Users')
 export class UsersController {
   constructor(private readonly userService: UsersService) {}
   /**
@@ -31,15 +33,24 @@ export class UsersController {
    * /users?limit=10&page=2 -> returns page 2 with limit of pagination 10
    */
   @Get('/')
+  @ApiOperation({ summary: 'Fetch a list of registered users' })
+  @ApiResponse({
+    status: 200,
+    description: 'Users fetched successfully based on the query',
+  })
   public getAllUsers(@Query() query: GetUsersDto) {
     return this.userService.findAll(query);
   }
   @Get(':id')
+  @ApiOperation({ summary: 'Fetch a single user by ID' })
+  @ApiResponse({ status: 200, description: 'User fetched successfully' })
   public getUser(@Param() params: GetUserParamDto) {
     return this.userService.findOneById(params.id);
   }
 
   @Post('/')
+  @ApiOperation({ summary: 'Create a new user' })
+  @ApiResponse({ status: 201, description: 'User created successfully' })
   public createUsers(
     @Body() request: CreateUserDto,
     @Headers() headers: any,
@@ -51,6 +62,8 @@ export class UsersController {
   }
 
   @Patch()
+  @ApiOperation({ summary: 'Update an existing user' })
+  @ApiResponse({ status: 200, description: 'User updated successfully' })
   public updateUser(@Body() patchUserDto: PatchUserDto) {
     return patchUserDto;
   }
