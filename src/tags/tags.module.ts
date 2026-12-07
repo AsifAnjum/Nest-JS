@@ -8,5 +8,6 @@ import { Tag } from './tag.entity.js';
   controllers: [TagsController],
   providers: [TagsService],
   imports: [TypeOrmModule.forFeature([Tag])],
+  exports: [TagsService],
 })
 export class TagsModule {}
