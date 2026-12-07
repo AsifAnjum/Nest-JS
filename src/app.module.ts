@@ -5,7 +5,9 @@ import { UsersModule } from './users/users.module.js';
 import { PostsModule } from './posts/posts.module.js';
 import { AuthModule } from './auth/auth.module.js';
 import { TagsModule } from './tags/tags.module.js';
+import { MetaOptionsModule } from './meta-options/meta-options.module.js';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { MetaOption } from './meta-options/meta-option.entity.js';
 import { Post } from './posts/post.entity.js';
 import { Tag } from './tags/tag.entity.js';
 import { User } from './users/user.entity.js';
@@ -16,12 +18,13 @@ import { User } from './users/user.entity.js';
     PostsModule,
     AuthModule,
     TagsModule,
+    MetaOptionsModule,
     TypeOrmModule.forRootAsync({
       imports: [],
       inject: [],
       useFactory: () => ({
         type: 'postgres',
-        entities: [User, Post, Tag],
+        entities: [User, Post, Tag, MetaOption],
         synchronize: true, //! careful only use in dev mode
         port: 5432,
         username: 'postgres',
