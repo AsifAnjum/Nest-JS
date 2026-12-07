@@ -1,6 +1,9 @@
 import { Injectable } from '@nestjs/common';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
 import { UsersService } from '../../users/providers/users.service.js';
 import { CreatePostDto } from '../dtos/create-post.dto.js';
+import { Post } from '../post.entity.js';
 
 /**
  * Service responsible for managing blog posts
@@ -8,9 +11,13 @@ import { CreatePostDto } from '../dtos/create-post.dto.js';
 @Injectable()
 export class PostsService {
   /**
-   * Injects UsersService
+   * Injects UsersService and PostsRepository
    */
-  constructor(private readonly usersService: UsersService) {}
+  constructor(
+    private readonly usersService: UsersService,
+    @InjectRepository(Post)
+    private readonly postsRepository: Repository<Post>,
+  ) {}
 
   /**
    * Finds all posts, optionally attaching user details when userId is provided
