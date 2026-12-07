@@ -23,42 +23,17 @@ export class PostsService {
   ) {}
 
   /**
-   * Finds all posts, optionally attaching user details when userId is provided
+   * Finds all posts (metaOptions are loaded automatically via eager: true)
    */
-  public findAllPostByAUser(userId?: number) {
-    const user =
-      userId !== undefined ? this.usersService.findOneById(userId) : undefined;
-    return [
-      {
-        ...(user ? { user } : {}),
-        title: 'Test Title',
-        content: 'Test Content',
-      },
-      {
-        ...(user ? { user } : {}),
-        title: 'Test Title 2',
-        content: 'Test Content 2',
-      },
-    ];
+  public async findAllPostByAUser(_userId?: number) {
+    return await this.postsRepository.find();
   }
 
   /**
-   * Creates a new blog post along with optional meta options
+   * Creates a new blog post (metaOptions are saved automatically via cascade)
    */
   public async createPost(createPostDto: CreatePostDto) {
-    const metaOptions = createPostDto.metaOptions
-      ? this.metaOptionsRepository.create(createPostDto.metaOptions)
-      : null;
-
-    if (metaOptions) {
-      await this.metaOptionsRepository.save(metaOptions);
-    }
-
-    const post = this.postsRepository.create({
-      ...createPostDto,
-      metaOptions: metaOptions ?? undefined,
-    });
-
+    const post = this.postsRepository.create(createPostDto);
     return await this.postsRepository.save(post);
   }
 }
