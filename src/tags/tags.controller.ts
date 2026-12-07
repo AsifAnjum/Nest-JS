@@ -60,4 +60,22 @@ export class TagsController {
   public delete(@Query('id', ParseIntPipe) id: number) {
     return this.tagsService.delete(id);
   }
+
+  /**
+   * Soft-delete a tag by ID
+   */
+  @Delete('soft-delete')
+  @ApiOperation({ summary: 'Soft-delete a tag by ID' })
+  @ApiQuery({
+    name: 'id',
+    required: true,
+    type: Number,
+    description: 'ID of the tag to soft-delete',
+    example: 1,
+  })
+  @ApiResponse({ status: 200, description: 'Tag soft-deleted successfully' })
+  @ApiResponse({ status: 404, description: 'Tag not found' })
+  public softDelete(@Query('id', ParseIntPipe) id: number) {
+    return this.tagsService.softDelete(id);
+  }
 }

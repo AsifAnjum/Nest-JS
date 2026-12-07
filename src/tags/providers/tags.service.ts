@@ -55,4 +55,17 @@ export class TagsService {
 
     return { deleted: true, id };
   }
+
+  /**
+   * Soft-deletes a tag by ID (sets deletedAt timestamp)
+   */
+  public async softDelete(id: number) {
+    const result = await this.tagsRepository.softDelete(id);
+
+    if (!result.affected) {
+      throw new NotFoundException(`Tag with ID ${id} not found`);
+    }
+
+    return { deleted: true, id };
+  }
 }
