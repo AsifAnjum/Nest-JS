@@ -74,8 +74,9 @@ export class PostsController {
     description: 'A 200 response if the post is updated successfully',
   })
   @ApiResponse({ status: 400, description: 'Invalid request payload' })
+  @ApiResponse({ status: 404, description: 'Post not found' })
   public updatePost(@Body() patchPostDto: PatchPostDto) {
-    return patchPostDto;
+    return this.postsService.update(patchPostDto);
   }
 
   /**

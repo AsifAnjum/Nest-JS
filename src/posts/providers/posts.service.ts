@@ -5,6 +5,7 @@ import { MetaOption } from '../../meta-options/meta-option.entity.js';
 import { TagsService } from '../../tags/providers/tags.service.js';
 import { UsersService } from '../../users/providers/users.service.js';
 import { CreatePostDto } from '../dtos/create-post.dto.js';
+import { PatchPostDto } from '../dtos/patch-post.dto.js';
 import { Post } from '../post.entity.js';
 
 /**
@@ -54,6 +55,33 @@ export class PostsService {
       author,
       tags,
     });
+
+    return await this.postsRepository.save(post);
+  }
+
+  /**
+   * Updates an existing blog post and its tags
+   */
+  public async update(patchPostDto: PatchPostDto) {
+    const post = await this.postsRepository.findOneBy({ id: patchPostDto.id });
+
+    if (!post) {
+      throw new NotFoundException(`Post with ID ${patchPostDto.id} not found`);
+    }
+
+    if (patchPostDto.tags) {
+      post.tags = await this.tagsService.findMultipleTags(patchPostDto.tags);
+    }
+
+    post.title = patchPostDto.title ?? post.title;
+    post.content = patchPostDto.content ?? post.content;
+    post.status = patchPostDto.status ?? post.status;
+    post.postType = patchPostDto.postType ?? post.postType;
+    post.slug = patchPostDto.slug ?? post.slug;
+    post.featuredImageUrl =
+      patchPostDto.featuredImageUrl ?? post.featuredImageUrl;
+    post.publishOn = patchPostDto.publishOn ?? post.publishOn;
+    post.schema = patchPostDto.schema ?? post.schema;
 
     return await this.postsRepository.save(post);
   }
