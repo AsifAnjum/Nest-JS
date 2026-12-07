@@ -2,6 +2,7 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { MetaOption } from '../../meta-options/meta-option.entity.js';
+import { TagsService } from '../../tags/providers/tags.service.js';
 import { UsersService } from '../../users/providers/users.service.js';
 import { CreatePostDto } from '../dtos/create-post.dto.js';
 import { Post } from '../post.entity.js';
@@ -12,10 +13,11 @@ import { Post } from '../post.entity.js';
 @Injectable()
 export class PostsService {
   /**
-   * Injects UsersService, PostsRepository, and MetaOptionsRepository
+   * Injects UsersService, TagsService, PostsRepository, and MetaOptionsRepository
    */
   constructor(
     private readonly usersService: UsersService,
+    private readonly tagsService: TagsService,
     @InjectRepository(Post)
     private readonly postsRepository: Repository<Post>,
     @InjectRepository(MetaOption)
@@ -43,9 +45,14 @@ export class PostsService {
       );
     }
 
+    const tags = createPostDto.tags?.length
+      ? await this.tagsService.findMultipleTags(createPostDto.tags)
+      : [];
+
     const post = this.postsRepository.create({
       ...createPostDto,
       author,
+      tags,
     });
 
     return await this.postsRepository.save(post);

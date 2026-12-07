@@ -110,17 +110,16 @@ export class CreatePostDto {
   @IsDate()
   publishOn?: Date;
 
-  /** Optional array of tag strings */
+  /** Optional array of tag IDs */
   @ApiPropertyOptional({
-    description: 'Array of tags passed as string values',
-    example: ['nestjs', 'typescript'],
-    type: [String],
+    description: 'Array of tag IDs',
+    example: [1, 2],
+    type: [Number],
   })
   @IsOptional()
   @IsArray()
-  @IsString({ each: true })
-  @MinLength(3, { each: true })
-  tags?: string[];
+  @IsInt({ each: true })
+  tags?: number[];
 
   /** Optional meta options JSON payload */
   @ApiPropertyOptional({

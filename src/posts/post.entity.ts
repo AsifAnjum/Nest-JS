@@ -1,12 +1,15 @@
 import {
   Column,
   Entity,
+  JoinTable,
+  ManyToMany,
   ManyToOne,
   OneToOne,
   PrimaryGeneratedColumn,
   type Relation,
 } from 'typeorm';
 import { MetaOption } from '../meta-options/meta-option.entity.js';
+import { Tag } from '../tags/tag.entity.js';
 import { User } from '../users/user.entity.js';
 import { PostStatus } from './enums/post-status.enum.js';
 import { PostType } from './enums/post-type.enum.js';
@@ -75,11 +78,11 @@ export class Post {
   })
   publishOn?: Date;
 
-  @Column({
-    type: 'simple-array',
-    nullable: true,
+  @ManyToMany(() => Tag, (tag) => tag.posts, {
+    eager: true,
   })
-  tags?: string[];
+  @JoinTable()
+  tags?: Relation<Tag>[];
 
   @OneToOne(() => MetaOption, (metaOptions) => metaOptions.post, {
     cascade: true,

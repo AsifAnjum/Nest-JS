@@ -3,9 +3,12 @@ import {
   CreateDateColumn,
   DeleteDateColumn,
   Entity,
+  ManyToMany,
   PrimaryGeneratedColumn,
   UpdateDateColumn,
+  type Relation,
 } from 'typeorm';
+import { Post } from '../posts/post.entity.js';
 
 /**
  * TypeORM entity representing a blog post tag
@@ -58,4 +61,9 @@ export class Tag {
 
   @DeleteDateColumn()
   deletedAt?: Date;
+
+  @ManyToMany(() => Post, (post) => post.tags, {
+    onDelete: 'CASCADE',
+  })
+  posts: Relation<Post>[];
 }
