@@ -23,17 +23,31 @@ export class PostsService {
   ) {}
 
   /**
-   * Finds all posts (metaOptions are loaded automatically via eager: true)
+   * Finds all posts, optionally filtered by author (userId)
    */
-  public async findAllPostByAUser(_userId?: number) {
-    return await this.postsRepository.find();
+  public async findAllPostByAUser(userId?: number) {
+    return await this.postsRepository.find({
+      where: userId !== undefined ? { author: { id: userId } } : undefined,
+    });
   }
 
   /**
-   * Creates a new blog post (metaOptions are saved automatically via cascade)
+   * Creates a new blog post linked to its author (metaOptions are saved automatically via cascade)
    */
   public async createPost(createPostDto: CreatePostDto) {
-    const post = this.postsRepository.create(createPostDto);
+    const author = await this.usersService.findOneById(createPostDto.authorId);
+
+    if (!author) {
+      throw new NotFoundException(
+        `Author with ID ${createPostDto.authorId} not found`,
+      );
+    }
+
+    const post = this.postsRepository.create({
+      ...createPostDto,
+      author,
+    });
+
     return await this.postsRepository.save(post);
   }
 

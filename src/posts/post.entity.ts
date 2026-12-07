@@ -1,10 +1,13 @@
 import {
   Column,
   Entity,
+  ManyToOne,
   OneToOne,
   PrimaryGeneratedColumn,
+  type Relation,
 } from 'typeorm';
 import { MetaOption } from '../meta-options/meta-option.entity.js';
+import { User } from '../users/user.entity.js';
 import { PostStatus } from './enums/post-status.enum.js';
 import { PostType } from './enums/post-type.enum.js';
 
@@ -82,5 +85,10 @@ export class Post {
     cascade: true,
     eager: true,
   })
-  metaOptions?: MetaOption | null;
+  metaOptions?: Relation<MetaOption> | null;
+
+  @ManyToOne(() => User, (user) => user.posts, {
+    eager: true,
+  })
+  author: Relation<User>;
 }

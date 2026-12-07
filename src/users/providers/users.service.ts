@@ -53,12 +53,8 @@ export class UsersService {
   /**
    * Finds a single user by numeric ID
    */
-  public findOneById(id: number) {
-    return {
-      id,
-      firstName: 'Alice',
-      email: 'alice@doe.com',
-    };
+  public async findOneById(id: number) {
+    return await this.userRepository.findOneBy({ id });
   }
 
   public async createUser(createUserDto: CreateUserDto) {

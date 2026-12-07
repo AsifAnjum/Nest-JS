@@ -6,6 +6,7 @@ import {
   OneToOne,
   PrimaryGeneratedColumn,
   UpdateDateColumn,
+  type Relation,
 } from 'typeorm';
 import { Post } from '../posts/post.entity.js';
 
@@ -33,5 +34,5 @@ export class MetaOption {
     onDelete: 'CASCADE',
   })
   @JoinColumn()
-  post: Post;
+  post: Relation<Post>;
 }

@@ -22,6 +22,7 @@ describe('CreatePostDto', () => {
     publishOn: '2026-12-06T12:00:00.000Z',
     tags: ['nestjs', 'typescript'],
     metaOptions: { metaValue: '{"sidebarEnabled":true}' },
+    authorId: 1,
   };
 
   it('validates and transforms a valid post payload', async () => {

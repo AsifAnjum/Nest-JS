@@ -4,6 +4,7 @@ import {
   IsArray,
   IsDate,
   IsEnum,
+  IsInt,
   IsJSON,
   IsNotEmpty,
   IsOptional,
@@ -131,4 +132,15 @@ export class CreatePostDto {
   @ValidateNested()
   @Type(() => CreatePostMetaOptionsDto)
   metaOptions?: CreatePostMetaOptionsDto | null;
+
+  /** ID of the user who authored the post */
+  @ApiProperty({
+    type: 'integer',
+    required: true,
+    example: 1,
+    description: 'ID of the author (User)',
+  })
+  @IsInt()
+  @IsNotEmpty()
+  authorId: number;
 }
