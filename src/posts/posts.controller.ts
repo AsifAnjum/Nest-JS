@@ -1,13 +1,21 @@
 import {
   Body,
   Controller,
+  Delete,
   Get,
   Param,
   ParseIntPipe,
   Patch,
   Post,
+  Query,
 } from '@nestjs/common';
-import { ApiOperation, ApiParam, ApiResponse, ApiTags } from '@nestjs/swagger';
+import {
+  ApiOperation,
+  ApiParam,
+  ApiQuery,
+  ApiResponse,
+  ApiTags,
+} from '@nestjs/swagger';
 import { PostsService } from './providers/posts.service.js';
 import { CreatePostDto } from './dtos/create-post.dto.js';
 import { PatchPostDto } from './dtos/patch-post.dto.js';
@@ -68,5 +76,23 @@ export class PostsController {
   @ApiResponse({ status: 400, description: 'Invalid request payload' })
   public updatePost(@Body() patchPostDto: PatchPostDto) {
     return patchPostDto;
+  }
+
+  /**
+   * Delete a blog post by ID
+   */
+  @Delete()
+  @ApiOperation({ summary: 'Delete a blog post by ID' })
+  @ApiQuery({
+    name: 'id',
+    required: true,
+    type: Number,
+    description: 'ID of the post to delete',
+    example: 1,
+  })
+  @ApiResponse({ status: 200, description: 'Post deleted successfully' })
+  @ApiResponse({ status: 404, description: 'Post not found' })
+  public deletePost(@Query('id', ParseIntPipe) id: number) {
+    return this.postsService.delete(id);
   }
 }

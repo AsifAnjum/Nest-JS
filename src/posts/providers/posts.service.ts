@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { MetaOption } from '../../meta-options/meta-option.entity.js';
@@ -35,5 +35,24 @@ export class PostsService {
   public async createPost(createPostDto: CreatePostDto) {
     const post = this.postsRepository.create(createPostDto);
     return await this.postsRepository.save(post);
+  }
+
+  /**
+   * Deletes a post by ID along with its associated meta options
+   */
+  public async delete(id: number) {
+    const post = await this.postsRepository.findOneBy({ id });
+
+    if (!post) {
+      throw new NotFoundException(`Post with ID ${id} not found`);
+    }
+
+    await this.postsRepository.delete(id);
+
+    if (post.metaOptions) {
+      await this.metaOptionsRepository.delete(post.metaOptions.id);
+    }
+
+    return { deleted: true, id };
   }
 }
