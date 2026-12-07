@@ -74,13 +74,13 @@ customElements.define('compodoc-menu', class extends HTMLElement {
                                 <a href="modules/AppModule.html" data-type="entity-link" >AppModule</a>
                                     <li class="chapter inner">
                                         <div class="simple menu-toggler" data-bs-toggle="collapse" ${ isNormalMode ?
-                                            'data-bs-target="#controllers-links-module-AppModule-30513f4db3bfe58f76595bc7e2234fecc8f7bfb2b7440f4c188b40816d40ddd0296780fb6a0143e99e541d9a79b73a67060cc06d5ecc34b2151dafe6fb88e1c8"' : 'data-bs-target="#xs-controllers-links-module-AppModule-30513f4db3bfe58f76595bc7e2234fecc8f7bfb2b7440f4c188b40816d40ddd0296780fb6a0143e99e541d9a79b73a67060cc06d5ecc34b2151dafe6fb88e1c8"' }>
+                                            'data-bs-target="#controllers-links-module-AppModule-1e904d1d2fe690858b89506ae3aecf289d46984ec497929193efd0fc0ac8865d9e8e766137f9c55fc0f4ef915a23ceaa38146692e4fb49b457cc170f9d1dbdf7"' : 'data-bs-target="#xs-controllers-links-module-AppModule-1e904d1d2fe690858b89506ae3aecf289d46984ec497929193efd0fc0ac8865d9e8e766137f9c55fc0f4ef915a23ceaa38146692e4fb49b457cc170f9d1dbdf7"' }>
                                             <span class="icon ion-md-swap"></span>
                                             <span>Controllers</span>
                                             <span class="icon ion-ios-arrow-down"></span>
                                         </div>
-                                        <ul class="links collapse" ${ isNormalMode ? 'id="controllers-links-module-AppModule-30513f4db3bfe58f76595bc7e2234fecc8f7bfb2b7440f4c188b40816d40ddd0296780fb6a0143e99e541d9a79b73a67060cc06d5ecc34b2151dafe6fb88e1c8"' :
-                                            'id="xs-controllers-links-module-AppModule-30513f4db3bfe58f76595bc7e2234fecc8f7bfb2b7440f4c188b40816d40ddd0296780fb6a0143e99e541d9a79b73a67060cc06d5ecc34b2151dafe6fb88e1c8"' }>
+                                        <ul class="links collapse" ${ isNormalMode ? 'id="controllers-links-module-AppModule-1e904d1d2fe690858b89506ae3aecf289d46984ec497929193efd0fc0ac8865d9e8e766137f9c55fc0f4ef915a23ceaa38146692e4fb49b457cc170f9d1dbdf7"' :
+                                            'id="xs-controllers-links-module-AppModule-1e904d1d2fe690858b89506ae3aecf289d46984ec497929193efd0fc0ac8865d9e8e766137f9c55fc0f4ef915a23ceaa38146692e4fb49b457cc170f9d1dbdf7"' }>
                                             <li class="link">
                                                 <a href="controllers/AppController.html" data-type="entity-link" data-context="sub-entity" data-context-id="modules" >AppController</a>
                                             </li>
@@ -88,13 +88,13 @@ customElements.define('compodoc-menu', class extends HTMLElement {
                                     </li>
                                 <li class="chapter inner">
                                     <div class="simple menu-toggler" data-bs-toggle="collapse" ${ isNormalMode ?
-                                        'data-bs-target="#injectables-links-module-AppModule-30513f4db3bfe58f76595bc7e2234fecc8f7bfb2b7440f4c188b40816d40ddd0296780fb6a0143e99e541d9a79b73a67060cc06d5ecc34b2151dafe6fb88e1c8"' : 'data-bs-target="#xs-injectables-links-module-AppModule-30513f4db3bfe58f76595bc7e2234fecc8f7bfb2b7440f4c188b40816d40ddd0296780fb6a0143e99e541d9a79b73a67060cc06d5ecc34b2151dafe6fb88e1c8"' }>
+                                        'data-bs-target="#injectables-links-module-AppModule-1e904d1d2fe690858b89506ae3aecf289d46984ec497929193efd0fc0ac8865d9e8e766137f9c55fc0f4ef915a23ceaa38146692e4fb49b457cc170f9d1dbdf7"' : 'data-bs-target="#xs-injectables-links-module-AppModule-1e904d1d2fe690858b89506ae3aecf289d46984ec497929193efd0fc0ac8865d9e8e766137f9c55fc0f4ef915a23ceaa38146692e4fb49b457cc170f9d1dbdf7"' }>
                                         <span class="icon ion-md-arrow-round-down"></span>
                                         <span>Injectables</span>
                                         <span class="icon ion-ios-arrow-down"></span>
                                     </div>
-                                    <ul class="links collapse" ${ isNormalMode ? 'id="injectables-links-module-AppModule-30513f4db3bfe58f76595bc7e2234fecc8f7bfb2b7440f4c188b40816d40ddd0296780fb6a0143e99e541d9a79b73a67060cc06d5ecc34b2151dafe6fb88e1c8"' :
-                                        'id="xs-injectables-links-module-AppModule-30513f4db3bfe58f76595bc7e2234fecc8f7bfb2b7440f4c188b40816d40ddd0296780fb6a0143e99e541d9a79b73a67060cc06d5ecc34b2151dafe6fb88e1c8"' }>
+                                    <ul class="links collapse" ${ isNormalMode ? 'id="injectables-links-module-AppModule-1e904d1d2fe690858b89506ae3aecf289d46984ec497929193efd0fc0ac8865d9e8e766137f9c55fc0f4ef915a23ceaa38146692e4fb49b457cc170f9d1dbdf7"' :
+                                        'id="xs-injectables-links-module-AppModule-1e904d1d2fe690858b89506ae3aecf289d46984ec497929193efd0fc0ac8865d9e8e766137f9c55fc0f4ef915a23ceaa38146692e4fb49b457cc170f9d1dbdf7"' }>
                                         <li class="link">
                                             <a href="injectables/AppService.html" data-type="entity-link" data-context="sub-entity" data-context-id="modules" >AppService</a>
                                         </li>

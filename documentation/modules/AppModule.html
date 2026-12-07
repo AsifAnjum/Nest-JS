@@ -328,9 +328,28 @@ import { AppService } from &#x27;./app.service.js&#x27;;
 import { UsersModule } from &#x27;./users/users.module.js&#x27;;
 import { PostsModule } from &#x27;./posts/posts.module.js&#x27;;
 import { AuthModule } from &#x27;./auth/auth.module.js&#x27;;
+import { TypeOrmModule } from &#x27;@nestjs/typeorm&#x27;;
 
 @Module({
-  imports: [UsersModule, PostsModule, AuthModule],
+  imports: [
+    UsersModule,
+    PostsModule,
+    AuthModule,
+    TypeOrmModule.forRootAsync({
+      imports: [],
+      inject: [],
+      useFactory: () &#x3D;&gt; ({
+        type: &#x27;postgres&#x27;,
+        entities: [],
+        synchronize: true, //! careful only use in dev mode
+        port: 5432,
+        username: &#x27;postgres&#x27;,
+        password: &#x27;postgres&#x27;,
+        host: &#x27;localhost&#x27;,
+        database: &#x27;nestjs-blog&#x27;,
+      }),
+    }),
+  ],
   controllers: [AppController],
   providers: [AppService],
 })
