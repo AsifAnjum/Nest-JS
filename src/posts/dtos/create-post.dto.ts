@@ -125,9 +125,10 @@ export class CreatePostDto {
   @ApiPropertyOptional({
     description: 'Meta options for the post',
     type: () => CreatePostMetaOptionsDto,
+    nullable: true,
   })
   @IsOptional()
   @ValidateNested()
   @Type(() => CreatePostMetaOptionsDto)
-  metaOptions?: CreatePostMetaOptionsDto;
+  metaOptions?: CreatePostMetaOptionsDto | null;
 }

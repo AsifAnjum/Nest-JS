@@ -1,4 +1,11 @@
-import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
+import {
+  Column,
+  Entity,
+  JoinColumn,
+  OneToOne,
+  PrimaryGeneratedColumn,
+} from 'typeorm';
+import { MetaOption } from '../meta-options/meta-option.entity.js';
 import { PostStatus } from './enums/post-status.enum.js';
 import { PostType } from './enums/post-type.enum.js';
 
@@ -72,9 +79,7 @@ export class Post {
   })
   tags?: string[];
 
-  @Column({
-    type: 'jsonb',
-    nullable: true,
-  })
-  metaOptions?: { key: string; value: unknown }[];
+  @OneToOne(() => MetaOption)
+  @JoinColumn()
+  metaOptions?: MetaOption;
 }

@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
+import { MetaOption } from '../../meta-options/meta-option.entity.js';
 import { UsersService } from '../../users/providers/users.service.js';
 import { CreatePostDto } from '../dtos/create-post.dto.js';
 import { Post } from '../post.entity.js';
@@ -11,12 +12,14 @@ import { Post } from '../post.entity.js';
 @Injectable()
 export class PostsService {
   /**
-   * Injects UsersService and PostsRepository
+   * Injects UsersService, PostsRepository, and MetaOptionsRepository
    */
   constructor(
     private readonly usersService: UsersService,
     @InjectRepository(Post)
     private readonly postsRepository: Repository<Post>,
+    @InjectRepository(MetaOption)
+    private readonly metaOptionsRepository: Repository<MetaOption>,
   ) {}
 
   /**
@@ -40,13 +43,22 @@ export class PostsService {
   }
 
   /**
-   * Creates a new blog post
+   * Creates a new blog post along with optional meta options
    */
-  public createPost(post: CreatePostDto) {
-    return {
-      ...post,
-      id: 1,
-      createdAt: new Date(),
-    };
+  public async createPost(createPostDto: CreatePostDto) {
+    const metaOptions = createPostDto.metaOptions
+      ? this.metaOptionsRepository.create(createPostDto.metaOptions)
+      : null;
+
+    if (metaOptions) {
+      await this.metaOptionsRepository.save(metaOptions);
+    }
+
+    const post = this.postsRepository.create({
+      ...createPostDto,
+      metaOptions: metaOptions ?? undefined,
+    });
+
+    return await this.postsRepository.save(post);
   }
 }

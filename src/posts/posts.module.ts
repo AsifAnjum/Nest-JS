@@ -3,11 +3,12 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { PostsController } from './posts.controller.js';
 import { PostsService } from './providers/posts.service.js';
 import { UsersModule } from '../users/users.module.js';
+import { MetaOption } from '../meta-options/meta-option.entity.js';
 import { Post } from './post.entity.js';
 
 @Module({
   controllers: [PostsController],
   providers: [PostsService],
-  imports: [UsersModule, TypeOrmModule.forFeature([Post])],
+  imports: [UsersModule, TypeOrmModule.forFeature([Post, MetaOption])],
 })
 export class PostsModule {}
