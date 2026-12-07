@@ -2,8 +2,6 @@ import {
   Body,
   Controller,
   Get,
-  Headers,
-  Ip,
   Param,
   Patch,
   Post,
@@ -63,14 +61,9 @@ export class UsersController {
   @Post('/')
   @ApiOperation({ summary: 'Create a new user' })
   @ApiResponse({ status: 201, description: 'User created successfully' })
-  public createUsers(
-    @Body() request: CreateUserDto,
-    @Headers() headers: any,
-    @Ip() ip: any,
-  ) {
-    console.log(headers);
-    console.log(ip);
-    return `User post method hit ${JSON.stringify(request)}`;
+  @ApiResponse({ status: 400, description: 'User already exists or invalid payload' })
+  public createUsers(@Body() createUserDto: CreateUserDto) {
+    return this.userService.createUser(createUserDto);
   }
 
   /**
