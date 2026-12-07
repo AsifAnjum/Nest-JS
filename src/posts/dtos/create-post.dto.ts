@@ -16,7 +16,7 @@ import {
 } from 'class-validator';
 import { PostStatus } from '../enums/post-status.enum.js';
 import { PostType } from '../enums/post-type.enum.js';
-import { CreatePostMetaOptionsDto } from './create-post-meta-options.dto.js';
+import { CreatePostMetaOptionsDto } from '../../meta-options/dtos/create-post-meta-options.dto.js';
 
 /**
  * DTO for creating a new blog post
@@ -121,14 +121,13 @@ export class CreatePostDto {
   @MinLength(3, { each: true })
   tags?: string[];
 
-  /** Optional array of key-value meta options */
+  /** Optional meta options JSON payload */
   @ApiPropertyOptional({
-    description: 'Array of meta option key-value pairs',
-    type: [CreatePostMetaOptionsDto],
+    description: 'Meta options for the post',
+    type: () => CreatePostMetaOptionsDto,
   })
   @IsOptional()
-  @IsArray()
-  @ValidateNested({ each: true })
+  @ValidateNested()
   @Type(() => CreatePostMetaOptionsDto)
-  metaOptions?: CreatePostMetaOptionsDto[];
+  metaOptions?: CreatePostMetaOptionsDto;
 }

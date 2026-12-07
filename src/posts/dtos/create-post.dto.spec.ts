@@ -1,7 +1,7 @@
 import { BadRequestException, ValidationPipe } from '@nestjs/common';
 import { PostStatus } from '../enums/post-status.enum.js';
 import { PostType } from '../enums/post-type.enum.js';
-import { CreatePostMetaOptionsDto } from './create-post-meta-options.dto.js';
+import { CreatePostMetaOptionsDto } from '../../meta-options/dtos/create-post-meta-options.dto.js';
 import { CreatePostDto } from './create-post.dto.js';
 
 describe('CreatePostDto', () => {
@@ -21,7 +21,7 @@ describe('CreatePostDto', () => {
     featuredImageUrl: 'https://example.com/image.png',
     publishOn: '2026-12-06T12:00:00.000Z',
     tags: ['nestjs', 'typescript'],
-    metaOptions: [{ key: 'sidebarEnabled', value: true }],
+    metaOptions: { metaValue: '{"sidebarEnabled":true}' },
   };
 
   it('validates and transforms a valid post payload', async () => {
@@ -32,7 +32,7 @@ describe('CreatePostDto', () => {
 
     expect(dto).toBeInstanceOf(CreatePostDto);
     expect(dto.publishOn).toBeInstanceOf(Date);
-    expect(dto.metaOptions?.[0]).toBeInstanceOf(CreatePostMetaOptionsDto);
+    expect(dto.metaOptions).toBeInstanceOf(CreatePostMetaOptionsDto);
   });
 
   it('allows omitting publishOn (e.g. for draft posts)', async () => {
@@ -55,7 +55,7 @@ describe('CreatePostDto', () => {
 
     await expect(
       pipe.transform(
-        { ...validPayload, metaOptions: [{ key: '', value: null }] },
+        { ...validPayload, metaOptions: { metaValue: 'not-json' } },
         { type: 'body', metatype: CreatePostDto },
       ),
     ).rejects.toThrow(BadRequestException);
