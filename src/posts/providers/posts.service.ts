@@ -38,19 +38,13 @@ export class PostsService {
   }
 
   /**
-   * Deletes a post by ID along with its associated meta options
+   * Deletes a post by ID (associated metaOptions are deleted automatically via ON DELETE CASCADE)
    */
   public async delete(id: number) {
-    const post = await this.postsRepository.findOneBy({ id });
+    const result = await this.postsRepository.delete(id);
 
-    if (!post) {
+    if (!result.affected) {
       throw new NotFoundException(`Post with ID ${id} not found`);
-    }
-
-    await this.postsRepository.delete(id);
-
-    if (post.metaOptions) {
-      await this.metaOptionsRepository.delete(post.metaOptions.id);
     }
 
     return { deleted: true, id };
