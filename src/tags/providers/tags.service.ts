@@ -1,4 +1,9 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import {
+  ConflictException,
+  Injectable,
+  NotFoundException,
+  RequestTimeoutException,
+} from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { In, Repository } from 'typeorm';
 import { CreateTagDto } from '../dtos/create-tag.dto.js';
@@ -22,7 +27,20 @@ export class TagsService {
    */
   public async create(createTagDto: CreateTagDto) {
     const tag = this.tagsRepository.create(createTagDto);
-    return await this.tagsRepository.save(tag);
+
+    try {
+      return await this.tagsRepository.save(tag);
+    } catch (error: unknown) {
+      if ((error as { code?: string })?.code === '23505') {
+        throw new ConflictException(
+          'Tag with this name or slug already exists',
+        );
+      }
+      throw new RequestTimeoutException(
+        'Unable to process your request at the moment please try later',
+        { description: 'Error connecting to the database' },
+      );
+    }
   }
 
   /**

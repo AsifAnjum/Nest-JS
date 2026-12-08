@@ -1,4 +1,10 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import {
+  BadRequestException,
+  ConflictException,
+  Injectable,
+  NotFoundException,
+  RequestTimeoutException,
+} from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { MetaOption } from '../../meta-options/meta-option.entity.js';
@@ -50,13 +56,32 @@ export class PostsService {
       ? await this.tagsService.findMultipleTags(createPostDto.tags)
       : [];
 
+    if (
+      createPostDto.tags?.length &&
+      tags.length !== createPostDto.tags.length
+    ) {
+      throw new BadRequestException(
+        'Please check your tag IDs and ensure they are correct',
+      );
+    }
+
     const post = this.postsRepository.create({
       ...createPostDto,
       author,
       tags,
     });
 
-    return await this.postsRepository.save(post);
+    try {
+      return await this.postsRepository.save(post);
+    } catch (error: unknown) {
+      if ((error as { code?: string })?.code === '23505') {
+        throw new ConflictException('A post with this slug already exists');
+      }
+      throw new RequestTimeoutException(
+        'Unable to process your request at the moment please try later',
+        { description: 'Error connecting to the database' },
+      );
+    }
   }
 
   /**
@@ -70,7 +95,13 @@ export class PostsService {
     }
 
     if (patchPostDto.tags) {
-      post.tags = await this.tagsService.findMultipleTags(patchPostDto.tags);
+      const tags = await this.tagsService.findMultipleTags(patchPostDto.tags);
+      if (tags.length !== patchPostDto.tags.length) {
+        throw new BadRequestException(
+          'Please check your tag IDs and ensure they are correct',
+        );
+      }
+      post.tags = tags;
     }
 
     post.title = patchPostDto.title ?? post.title;
@@ -83,7 +114,17 @@ export class PostsService {
     post.publishOn = patchPostDto.publishOn ?? post.publishOn;
     post.schema = patchPostDto.schema ?? post.schema;
 
-    return await this.postsRepository.save(post);
+    try {
+      return await this.postsRepository.save(post);
+    } catch (error: unknown) {
+      if ((error as { code?: string })?.code === '23505') {
+        throw new ConflictException('A post with this slug already exists');
+      }
+      throw new RequestTimeoutException(
+        'Unable to process your request at the moment please try later',
+        { description: 'Error connecting to the database' },
+      );
+    }
   }
 
   /**
