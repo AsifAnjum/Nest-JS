@@ -8,11 +8,17 @@ import { AuthModule } from './auth/auth.module.js';
 import { TagsModule } from './tags/tags.module.js';
 import { MetaOptionsModule } from './meta-options/meta-options.module.js';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import appConfig from './config/app.config.js';
+import databaseConfig from './config/database.config.js';
+
+const ENV = process.env.NODE_ENV;
 
 @Module({
   imports: [
     ConfigModule.forRoot({
       isGlobal: true,
+      envFilePath: !ENV ? '.env' : `.env.${ENV}`,
+      load: [appConfig, databaseConfig],
     }),
     UsersModule,
     PostsModule,
@@ -25,13 +31,13 @@ import { TypeOrmModule } from '@nestjs/typeorm';
       useFactory: (configService: ConfigService) => ({
         type: 'postgres',
         // entities: [User, Post, Tag, MetaOption],
-        autoLoadEntities: configService.get<string>('DATABASE_AUTOLOAD') === 'true',
-        synchronize: configService.get<string>('DATABASE_SYNC') === 'true', //! careful only use in dev mode
-        port: Number(configService.get<string>('DATABASE_PORT') ?? 5432),
-        username: configService.get<string>('DATABASE_USER'),
-        password: configService.get<string>('DATABASE_PASSWORD'),
-        host: configService.get<string>('DATABASE_HOST'),
-        database: configService.get<string>('DATABASE_NAME'),
+        autoLoadEntities: configService.get<boolean>('database.autoLoadEntities'),
+        synchronize: configService.get<boolean>('database.synchronize'), //! careful only use in dev mode
+        port: configService.get<number>('database.port'),
+        username: configService.get<string>('database.user'),
+        password: configService.get<string>('database.password'),
+        host: configService.get<string>('database.host'),
+        database: configService.get<string>('database.name'),
       }),
     }),
   ],

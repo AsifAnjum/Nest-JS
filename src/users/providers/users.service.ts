@@ -10,6 +10,7 @@ import { Repository } from 'typeorm';
 import { User } from '../user.entity.js';
 import { InjectRepository } from '@nestjs/typeorm';
 import { CreateUserDto } from '../dtos/create-user.dto.js';
+import { ConfigService } from '@nestjs/config';
 
 /**
  * Helper wrapper type to avoid circular ESM metadata issues with forwardRef
@@ -30,14 +31,17 @@ export class UsersService {
 
     @InjectRepository(User)
     private userRepository: Repository<User>,
+
+    private readonly configService: ConfigService,
   ) {}
 
   /**
    * Finds all users with pagination query parameters
    */
   public findAll(query: GetUsersDto) {
-    const isAuth = this.authService.isAuth();
-    console.log(isAuth);
+    const env = this.configService.get<string>('DATABASE_USER');
+    console.log(env);
+
     return [
       {
         firstName: 'John',
