@@ -1,14 +1,20 @@
 import { Module, forwardRef } from '@nestjs/common';
+import { ConfigModule } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { UsersController } from './users.controller.js';
 import { UsersService } from './providers/users.service.js';
 import { AuthModule } from '../auth/auth.module.js';
 import { User } from './user.entity.js';
+import profileConfig from './config/profile.config.js';
 
 @Module({
   controllers: [UsersController],
   providers: [UsersService],
   exports: [UsersService],
-  imports: [forwardRef(() => AuthModule), TypeOrmModule.forFeature([User])],
+  imports: [
+    forwardRef(() => AuthModule),
+    TypeOrmModule.forFeature([User]),
+    ConfigModule.forFeature(profileConfig),
+  ],
 })
 export class UsersModule {}
