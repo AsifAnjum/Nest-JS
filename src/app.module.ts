@@ -1,4 +1,5 @@
 import { Module } from '@nestjs/common';
+import { ConfigModule, ConfigService } from '@nestjs/config';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { UsersModule } from './users/users.module.js';
@@ -10,24 +11,27 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 
 @Module({
   imports: [
+    ConfigModule.forRoot({
+      isGlobal: true,
+    }),
     UsersModule,
     PostsModule,
     AuthModule,
     TagsModule,
     MetaOptionsModule,
     TypeOrmModule.forRootAsync({
-      imports: [],
-      inject: [],
-      useFactory: () => ({
+      imports: [ConfigModule],
+      inject: [ConfigService],
+      useFactory: (configService: ConfigService) => ({
         type: 'postgres',
         // entities: [User, Post, Tag, MetaOption],
-        autoLoadEntities: true,
-        synchronize: true, //! careful only use in dev mode
-        port: 5432,
-        username: 'postgres',
-        password: 'postgres',
-        host: 'localhost',
-        database: 'nestjs-blog',
+        autoLoadEntities: configService.get<string>('DATABASE_AUTOLOAD') === 'true',
+        synchronize: configService.get<string>('DATABASE_SYNC') === 'true', //! careful only use in dev mode
+        port: Number(configService.get<string>('DATABASE_PORT') ?? 5432),
+        username: configService.get<string>('DATABASE_USER'),
+        password: configService.get<string>('DATABASE_PASSWORD'),
+        host: configService.get<string>('DATABASE_HOST'),
+        database: configService.get<string>('DATABASE_NAME'),
       }),
     }),
   ],
