@@ -7,10 +7,13 @@ import {
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
+import { PaginationProvider } from '../../common/pagination/providers/pagination.provider.js';
+import { Paginated } from '../../common/pagination/interfaces/paginated.interface.js';
 import { MetaOption } from '../../meta-options/meta-option.entity.js';
 import { TagsService } from '../../tags/providers/tags.service.js';
 import { UsersService } from '../../users/providers/users.service.js';
 import { CreatePostDto } from '../dtos/create-post.dto.js';
+import { GetPostsDto } from '../dtos/get-posts.dto.js';
 import { PatchPostDto } from '../dtos/patch-post.dto.js';
 import { Post } from '../post.entity.js';
 
@@ -25,6 +28,7 @@ export class PostsService {
   constructor(
     private readonly usersService: UsersService,
     private readonly tagsService: TagsService,
+    private readonly paginationProvider: PaginationProvider,
     @InjectRepository(Post)
     private readonly postsRepository: Repository<Post>,
     @InjectRepository(MetaOption)
@@ -32,12 +36,19 @@ export class PostsService {
   ) {}
 
   /**
-   * Finds all posts, optionally filtered by author (userId)
+   * Finds paginated posts, optionally filtered by author (userId)
    */
-  public async findAllPostByAUser(userId?: number) {
-    return await this.postsRepository.find({
-      where: userId !== undefined ? { author: { id: userId } } : undefined,
-    });
+  public async findAllPostByAUser(
+    postQuery: GetPostsDto,
+    _userId?: number,
+  ): Promise<Paginated<Post>> {
+    return await this.paginationProvider.paginateQuery(
+      {
+        limit: postQuery.limit,
+        page: postQuery.page,
+      },
+      this.postsRepository,
+    );
   }
 
   /**

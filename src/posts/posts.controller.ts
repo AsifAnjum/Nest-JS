@@ -18,6 +18,7 @@ import {
 } from '@nestjs/swagger';
 import { PostsService } from './providers/posts.service.js';
 import { CreatePostDto } from './dtos/create-post.dto.js';
+import { GetPostsDto } from './dtos/get-posts.dto.js';
 import { PatchPostDto } from './dtos/patch-post.dto.js';
 
 /**
@@ -46,8 +47,9 @@ export class PostsController {
   @ApiResponse({ status: 200, description: 'Posts fetched successfully' })
   public getPosts(
     @Param('userId', new ParseIntPipe({ optional: true })) userId?: number,
+    @Query() postQuery?: GetPostsDto,
   ) {
-    return this.postsService.findAllPostByAUser(userId);
+    return this.postsService.findAllPostByAUser(postQuery ?? {}, userId);
   }
 
   /**
