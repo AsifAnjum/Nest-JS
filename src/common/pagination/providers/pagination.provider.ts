@@ -36,7 +36,12 @@ export class PaginationProvider {
     });
 
     const baseURL = `${this.request.protocol}://${this.request.headers.host ?? 'localhost'}/`;
-    const newUrl = new URL(this.request.url, baseURL);
+    const buildLink = (targetPage: number) => {
+      const url = new URL(this.request.url, baseURL);
+      url.searchParams.set('limit', String(limit));
+      url.searchParams.set('page', String(targetPage));
+      return url.toString();
+    };
 
     const totalItems = await repository.count({ where });
     const totalPages = Math.max(1, Math.ceil(totalItems / limit));
@@ -52,11 +57,11 @@ export class PaginationProvider {
         totalPages,
       },
       links: {
-        first: `${newUrl.origin}${newUrl.pathname}?limit=${limit}&page=1`,
-        last: `${newUrl.origin}${newUrl.pathname}?limit=${limit}&page=${totalPages}`,
-        current: `${newUrl.origin}${newUrl.pathname}?limit=${limit}&page=${page}`,
-        next: `${newUrl.origin}${newUrl.pathname}?limit=${limit}&page=${nextPage}`,
-        previous: `${newUrl.origin}${newUrl.pathname}?limit=${limit}&page=${previousPage}`,
+        first: buildLink(1),
+        last: buildLink(totalPages),
+        current: buildLink(page),
+        next: buildLink(nextPage),
+        previous: buildLink(previousPage),
       },
     };
   }
