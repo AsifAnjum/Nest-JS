@@ -3,13 +3,14 @@ import { ConfigModule } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { UsersController } from './users.controller.js';
 import { UsersService } from './providers/users.service.js';
+import { UsersCreateManyProvider } from './providers/users-create-many.provider.js';
 import { AuthModule } from '../auth/auth.module.js';
 import { User } from './user.entity.js';
 import profileConfig from './config/profile.config.js';
 
 @Module({
   controllers: [UsersController],
-  providers: [UsersService],
+  providers: [UsersService, UsersCreateManyProvider],
   exports: [UsersService],
   imports: [
     forwardRef(() => AuthModule),

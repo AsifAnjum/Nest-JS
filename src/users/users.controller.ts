@@ -7,6 +7,7 @@ import {
   Post,
   Query,
 } from '@nestjs/common';
+import { CreateManyUsersDto } from './dtos/create-many-users.dto.js';
 import { CreateUserDto } from './dtos/create-user.dto.js';
 import { GetUserParamDto } from './dtos/get-user-param.dto.js';
 import { GetUsersDto } from './dtos/get-users.dto.js';
@@ -64,6 +65,20 @@ export class UsersController {
   @ApiResponse({ status: 400, description: 'User already exists or invalid payload' })
   public createUsers(@Body() createUserDto: CreateUserDto) {
     return this.userService.createUser(createUserDto);
+  }
+
+  /**
+   * Create multiple users in a single transaction
+   */
+  @Post('create-many')
+  @ApiOperation({ summary: 'Create multiple users in a single transaction' })
+  @ApiResponse({ status: 201, description: 'Users created successfully' })
+  @ApiResponse({
+    status: 409,
+    description: 'Transaction failed (e.g. duplicate email)',
+  })
+  public createManyUsers(@Body() createManyUsersDto: CreateManyUsersDto) {
+    return this.userService.createMany(createManyUsersDto);
   }
 
   /**

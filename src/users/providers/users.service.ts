@@ -13,9 +13,11 @@ import { AuthService } from '../../auth/providers/auth.service.js';
 import { Repository } from 'typeorm';
 import { User } from '../user.entity.js';
 import { InjectRepository } from '@nestjs/typeorm';
+import { CreateManyUsersDto } from '../dtos/create-many-users.dto.js';
 import { CreateUserDto } from '../dtos/create-user.dto.js';
 import { ConfigService, type ConfigType } from '@nestjs/config';
 import profileConfig from '../config/profile.config.js';
+import { UsersCreateManyProvider } from './users-create-many.provider.js';
 
 /**
  * Helper wrapper type to avoid circular ESM metadata issues with forwardRef
@@ -41,6 +43,8 @@ export class UsersService {
 
     @Inject(profileConfig.KEY)
     private readonly profileConfiguration: ConfigType<typeof profileConfig>,
+
+    private readonly usersCreateManyProvider: UsersCreateManyProvider,
   ) {}
 
   /**
@@ -119,5 +123,12 @@ export class UsersService {
     }
 
     return newUser;
+  }
+
+  /**
+   * Delegates bulk user creation to UsersCreateManyProvider
+   */
+  public async createMany(createManyUsersDto: CreateManyUsersDto) {
+    return await this.usersCreateManyProvider.createMany(createManyUsersDto);
   }
 }
