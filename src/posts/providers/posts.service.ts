@@ -6,7 +6,13 @@ import {
   RequestTimeoutException,
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
+import {
+  Between,
+  FindOptionsWhere,
+  LessThanOrEqual,
+  MoreThanOrEqual,
+  Repository,
+} from 'typeorm';
 import { PaginationProvider } from '../../common/pagination/providers/pagination.provider.js';
 import { Paginated } from '../../common/pagination/interfaces/paginated.interface.js';
 import { MetaOption } from '../../meta-options/meta-option.entity.js';
@@ -36,18 +42,33 @@ export class PostsService {
   ) {}
 
   /**
-   * Finds paginated posts, optionally filtered by author (userId)
+   * Finds paginated posts, optionally filtered by author (userId) and publishOn date range
    */
   public async findAllPostByAUser(
     postQuery: GetPostsDto,
-    _userId?: number,
+    userId?: number,
   ): Promise<Paginated<Post>> {
+    const where: FindOptionsWhere<Post> = {};
+
+    if (userId !== undefined) {
+      where.author = { id: userId };
+    }
+
+    if (postQuery.startDate && postQuery.endDate) {
+      where.publishOn = Between(postQuery.startDate, postQuery.endDate);
+    } else if (postQuery.startDate) {
+      where.publishOn = MoreThanOrEqual(postQuery.startDate);
+    } else if (postQuery.endDate) {
+      where.publishOn = LessThanOrEqual(postQuery.endDate);
+    }
+
     return await this.paginationProvider.paginateQuery(
       {
         limit: postQuery.limit,
         page: postQuery.page,
       },
       this.postsRepository,
+      where,
     );
   }
 

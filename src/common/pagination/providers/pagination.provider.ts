@@ -1,7 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { REQUEST } from '@nestjs/core';
 import type { Request } from 'express';
-import { ObjectLiteral, Repository } from 'typeorm';
+import { FindOptionsWhere, ObjectLiteral, Repository } from 'typeorm';
 import { PaginationQueryDto } from '../dtos/pagination-query.dto.js';
 import { Paginated } from '../interfaces/paginated.interface.js';
 
@@ -24,11 +24,13 @@ export class PaginationProvider {
   public async paginateQuery<T extends ObjectLiteral>(
     paginationQuery: PaginationQueryDto,
     repository: Repository<T>,
+    where?: FindOptionsWhere<T>,
   ): Promise<Paginated<T>> {
     const limit = paginationQuery.limit ?? 10;
     const page = paginationQuery.page ?? 1;
 
     const results = await repository.find({
+      where,
       skip: (page - 1) * limit,
       take: limit,
     });
@@ -36,7 +38,7 @@ export class PaginationProvider {
     const baseURL = `${this.request.protocol}://${this.request.headers.host ?? 'localhost'}/`;
     const newUrl = new URL(this.request.url, baseURL);
 
-    const totalItems = await repository.count();
+    const totalItems = await repository.count({ where });
     const totalPages = Math.max(1, Math.ceil(totalItems / limit));
     const nextPage = page >= totalPages ? totalPages : page + 1;
     const previousPage = page <= 1 ? 1 : page - 1;
