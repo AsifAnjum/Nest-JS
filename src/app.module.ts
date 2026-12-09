@@ -7,6 +7,7 @@ import { PostsModule } from './posts/posts.module.js';
 import { AuthModule } from './auth/auth.module.js';
 import { TagsModule } from './tags/tags.module.js';
 import { MetaOptionsModule } from './meta-options/meta-options.module.js';
+import { PaginationModule } from './common/pagination/pagination.module.js';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import appConfig from './config/app.config.js';
 import databaseConfig from './config/database.config.js';
@@ -27,6 +28,7 @@ const ENV = process.env.NODE_ENV;
     AuthModule,
     TagsModule,
     MetaOptionsModule,
+    PaginationModule,
     TypeOrmModule.forRootAsync({
       imports: [ConfigModule],
       inject: [ConfigService],
