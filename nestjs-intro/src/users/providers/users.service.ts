@@ -1,5 +1,4 @@
 import {
-  BadRequestException,
   forwardRef,
   HttpException,
   HttpStatus,
@@ -18,6 +17,7 @@ import { CreateUserDto } from '../dtos/create-user.dto.js';
 import { ConfigService, type ConfigType } from '@nestjs/config';
 import profileConfig from '../config/profile.config.js';
 import { UsersCreateManyProvider } from './users-create-many.provider.js';
+import { CreateUserProvider } from './create-user.provider.js';
 
 /**
  * Helper wrapper type to avoid circular ESM metadata issues with forwardRef
@@ -45,6 +45,8 @@ export class UsersService {
     private readonly profileConfiguration: ConfigType<typeof profileConfig>,
 
     private readonly usersCreateManyProvider: UsersCreateManyProvider,
+
+    private readonly createUserProvider: CreateUserProvider,
   ) {}
 
   /**
@@ -89,40 +91,10 @@ export class UsersService {
   }
 
   /**
-   * Creates a new user after checking for duplicate email
+   * Delegates user creation to CreateUserProvider
    */
   public async createUser(createUserDto: CreateUserDto) {
-    let existingUser: User | null = null;
-
-    try {
-      existingUser = await this.userRepository.findOne({
-        where: { email: createUserDto.email },
-      });
-    } catch {
-      throw new RequestTimeoutException(
-        'Unable to process your request at the moment please try later',
-        { description: 'Error connecting to the database' },
-      );
-    }
-
-    if (existingUser) {
-      throw new BadRequestException(
-        'The user already exists, please check your email.',
-      );
-    }
-
-    let newUser = this.userRepository.create(createUserDto);
-
-    try {
-      newUser = await this.userRepository.save(newUser);
-    } catch {
-      throw new RequestTimeoutException(
-        'Unable to process your request at the moment please try later',
-        { description: 'Error connecting to the database' },
-      );
-    }
-
-    return newUser;
+    return await this.createUserProvider.createUser(createUserDto);
   }
 
   /**
