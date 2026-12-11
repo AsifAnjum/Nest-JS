@@ -62,6 +62,11 @@ export class PostsController {
     description: 'You get a 201 response if your post is created successfully',
   })
   @ApiResponse({ status: 400, description: 'Invalid request payload' })
+  @ApiResponse({ status: 404, description: 'Author not found' })
+  @ApiResponse({
+    status: 409,
+    description: 'A post with this slug already exists',
+  })
   public createPost(@Body() body: CreatePostDto) {
     return this.postsService.createPost(body);
   }
@@ -77,6 +82,10 @@ export class PostsController {
   })
   @ApiResponse({ status: 400, description: 'Invalid request payload' })
   @ApiResponse({ status: 404, description: 'Post not found' })
+  @ApiResponse({
+    status: 409,
+    description: 'A post with this slug already exists',
+  })
   public updatePost(@Body() patchPostDto: PatchPostDto) {
     return this.postsService.update(patchPostDto);
   }

@@ -18,6 +18,7 @@ import { ConfigService, type ConfigType } from '@nestjs/config';
 import profileConfig from '../config/profile.config.js';
 import { UsersCreateManyProvider } from './users-create-many.provider.js';
 import { CreateUserProvider } from './create-user.provider.js';
+import { FindOneUserByEmailProvider } from './find-one-user-by-email.provider.js';
 
 /**
  * Helper wrapper type to avoid circular ESM metadata issues with forwardRef
@@ -47,6 +48,8 @@ export class UsersService {
     private readonly usersCreateManyProvider: UsersCreateManyProvider,
 
     private readonly createUserProvider: CreateUserProvider,
+
+    private readonly findOneUserByEmailProvider: FindOneUserByEmailProvider,
   ) {}
 
   /**
@@ -95,6 +98,13 @@ export class UsersService {
    */
   public async createUser(createUserDto: CreateUserDto) {
     return await this.createUserProvider.createUser(createUserDto);
+  }
+
+  /**
+   * Delegates email lookup to FindOneUserByEmailProvider
+   */
+  public async findOneByEmail(email: string) {
+    return await this.findOneUserByEmailProvider.findOneByEmail(email);
   }
 
   /**

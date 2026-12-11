@@ -1,5 +1,5 @@
 import {
-  BadRequestException,
+  ConflictException,
   forwardRef,
   Inject,
   Injectable,
@@ -50,7 +50,7 @@ export class CreateUserProvider {
     }
 
     if (existingUser) {
-      throw new BadRequestException(
+      throw new ConflictException(
         'The user already exists, please check your email.',
       );
     }

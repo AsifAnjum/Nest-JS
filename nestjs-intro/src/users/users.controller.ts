@@ -52,6 +52,7 @@ export class UsersController {
   @Get(':id')
   @ApiOperation({ summary: 'Fetch a single user by ID' })
   @ApiResponse({ status: 200, description: 'User fetched successfully' })
+  @ApiResponse({ status: 404, description: 'User not found' })
   public getUser(@Param() params: GetUserParamDto) {
     return this.userService.findOneById(params.id);
   }
@@ -62,7 +63,8 @@ export class UsersController {
   @Post('/')
   @ApiOperation({ summary: 'Create a new user' })
   @ApiResponse({ status: 201, description: 'User created successfully' })
-  @ApiResponse({ status: 400, description: 'User already exists or invalid payload' })
+  @ApiResponse({ status: 400, description: 'Invalid request payload' })
+  @ApiResponse({ status: 409, description: 'User already exists' })
   public createUsers(@Body() createUserDto: CreateUserDto) {
     return this.userService.createUser(createUserDto);
   }
@@ -73,9 +75,10 @@ export class UsersController {
   @Post('create-many')
   @ApiOperation({ summary: 'Create multiple users in a single transaction' })
   @ApiResponse({ status: 201, description: 'Users created successfully' })
+  @ApiResponse({ status: 400, description: 'Invalid request payload' })
   @ApiResponse({
     status: 409,
-    description: 'Transaction failed (e.g. duplicate email)',
+    description: 'Duplicate email in transaction',
   })
   public createManyUsers(@Body() createManyUsersDto: CreateManyUsersDto) {
     return this.userService.createMany(createManyUsersDto);

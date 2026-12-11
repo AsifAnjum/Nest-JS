@@ -39,6 +39,10 @@ export class TagsController {
   @ApiOperation({ summary: 'Create a new tag' })
   @ApiResponse({ status: 201, description: 'Tag created successfully' })
   @ApiResponse({ status: 400, description: 'Invalid request payload' })
+  @ApiResponse({
+    status: 409,
+    description: 'Tag with this name or slug already exists',
+  })
   public create(@Body() createTagDto: CreateTagDto) {
     return this.tagsService.create(createTagDto);
   }

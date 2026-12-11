@@ -1,5 +1,7 @@
 import { forwardRef, Inject, Injectable } from '@nestjs/common';
 import { UsersService } from '../../users/providers/users.service.js';
+import { SignInDto } from '../dtos/signin.dto.js';
+import { SignInProvider } from './sign-in.provider.js';
 
 /**
  * Helper wrapper type to avoid circular ESM metadata issues with forwardRef
@@ -12,19 +14,20 @@ type WrapperType<T> = T;
 @Injectable()
 export class AuthService {
   /**
-   * Injects UsersService via forwardRef to handle circular dependency
+   * Injects UsersService via forwardRef and SignInProvider
    */
   constructor(
     @Inject(forwardRef(() => UsersService))
     private readonly usersService: WrapperType<UsersService>,
+
+    private readonly signInProvider: SignInProvider,
   ) {}
 
   /**
-   * Authenticates a user and returns a sample token
+   * Authenticates a user with email and password
    */
-  public login(email: string, password: string, id: number) {
-    const user = this.usersService.findOneById(1);
-    return 'Sample_token';
+  public async signIn(signInDto: SignInDto) {
+    return await this.signInProvider.signIn(signInDto);
   }
 
   /**

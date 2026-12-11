@@ -50,7 +50,7 @@ export class UsersCreateManyProvider {
           'One or more users already exist with the provided email',
         );
       }
-      throw new ConflictException('Could not complete the transaction', {
+      throw new RequestTimeoutException('Could not complete the transaction', {
         description: String(error),
       });
     } finally {

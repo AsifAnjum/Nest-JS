@@ -5,13 +5,19 @@ import { UsersController } from './users.controller.js';
 import { UsersService } from './providers/users.service.js';
 import { UsersCreateManyProvider } from './providers/users-create-many.provider.js';
 import { CreateUserProvider } from './providers/create-user.provider.js';
+import { FindOneUserByEmailProvider } from './providers/find-one-user-by-email.provider.js';
 import { AuthModule } from '../auth/auth.module.js';
 import { User } from './user.entity.js';
 import profileConfig from './config/profile.config.js';
 
 @Module({
   controllers: [UsersController],
-  providers: [UsersService, UsersCreateManyProvider, CreateUserProvider],
+  providers: [
+    UsersService,
+    UsersCreateManyProvider,
+    CreateUserProvider,
+    FindOneUserByEmailProvider,
+  ],
   exports: [UsersService],
   imports: [
     forwardRef(() => AuthModule),
