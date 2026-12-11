@@ -12,4 +12,5 @@ export default Joi.object({
   DATABASE_SYNC: Joi.boolean().default(false),
   DATABASE_AUTOLOAD: Joi.boolean().default(true),
   PROFILE_API_KEY: Joi.string().required(),
+  JWT_SECRET: Joi.string().required(),
 });
