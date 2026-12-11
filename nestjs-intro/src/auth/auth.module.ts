@@ -5,6 +5,8 @@ import { BcryptProvider } from './providers/bcrypt.provider.js';
 import { HashingProvider } from './providers/hashing.provider.js';
 import { SignInProvider } from './providers/sign-in.provider.js';
 import { UsersModule } from '../users/users.module.js';
+import { ConfigModule } from '@nestjs/config';
+import jwtConfig from './config/jwt.config.js';
 
 @Module({
   controllers: [AuthController],
@@ -16,7 +18,7 @@ import { UsersModule } from '../users/users.module.js';
     },
     SignInProvider,
   ],
-  imports: [forwardRef(() => UsersModule)],
+  imports: [forwardRef(() => UsersModule), ConfigModule.forFeature(jwtConfig)],
   exports: [AuthService, HashingProvider],
 })
 export class AuthModule {}
