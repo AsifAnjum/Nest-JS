@@ -2,6 +2,8 @@ import { Body, Controller, HttpCode, HttpStatus, Post } from '@nestjs/common';
 import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { SignInDto } from './dtos/signin.dto.js';
 import { AuthService } from './providers/auth.service.js';
+import { Auth } from './decorators/auth.decorator.js';
+import { AuthType } from './enums/auth-type.enum.js';
 
 /**
  * Controller handling authentication endpoints
@@ -17,6 +19,7 @@ export class AuthController {
   /**
    * Sign in an existing user
    */
+  @Auth(AuthType.None)
   @Post('sign-in')
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: 'Sign in with email and password' })

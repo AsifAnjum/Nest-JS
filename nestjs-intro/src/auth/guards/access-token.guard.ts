@@ -9,6 +9,7 @@ import type { ConfigType } from '@nestjs/config';
 import { JwtService } from '@nestjs/jwt';
 import type { Request } from 'express';
 import jwtConfig from '../config/jwt.config.js';
+import { REQUEST_USER_KEY } from '../constants/auth.constants.js';
 
 interface RequestWithUser extends Request {
   user?: unknown;
@@ -37,7 +38,7 @@ export class AccessTokenGuard implements CanActivate {
         secret: this.jwtConfiguration.secret,
       });
 
-      request.user = payload;
+      request[REQUEST_USER_KEY] = payload;
     } catch {
       throw new UnauthorizedException();
     }

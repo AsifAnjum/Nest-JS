@@ -6,7 +6,6 @@ import {
   Patch,
   Post,
   Query,
-  UseGuards,
 } from '@nestjs/common';
 import { CreateManyUsersDto } from './dtos/create-many-users.dto.js';
 import { CreateUserDto } from './dtos/create-user.dto.js';
@@ -15,7 +14,8 @@ import { GetUsersDto } from './dtos/get-users.dto.js';
 import { PatchUserDto } from './dtos/patch-user.dto.js';
 import { UsersService } from './providers/users.service.js';
 import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
-import { AccessTokenGuard } from '../auth/guards/access-token.guard.js';
+import { Auth } from '../auth/decorators/auth.decorator.js';
+import { AuthType } from '../auth/enums/auth-type.enum.js';
 
 /**
  * Controller handling user CRUD endpoints
@@ -62,6 +62,7 @@ export class UsersController {
   /**
    * Create a new user
    */
+  @Auth(AuthType.None)
   @Post('/')
   @ApiOperation({ summary: 'Create a new user' })
   @ApiResponse({ status: 201, description: 'User created successfully' })
@@ -74,7 +75,6 @@ export class UsersController {
   /**
    * Create multiple users in a single transaction
    */
-  @UseGuards(AccessTokenGuard)
   @Post('create-many')
   @ApiOperation({ summary: 'Create multiple users in a single transaction' })
   @ApiResponse({ status: 201, description: 'Users created successfully' })
