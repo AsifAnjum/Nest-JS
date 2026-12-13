@@ -44,6 +44,13 @@ export class User {
   })
   password: string;
 
+  @Column({
+    type: 'varchar',
+    length: 255,
+    nullable: true,
+  })
+  hashedRefreshToken?: string;
+
   @OneToMany(() => Post, (post) => post.author)
   posts: Relation<Post>[];
 }
