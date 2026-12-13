@@ -94,6 +94,23 @@ export class UsersService {
   }
 
   /**
+   * Stores the hashed refresh token for a user
+   */
+  public async updateHashedRefreshToken(
+    userId: number,
+    hashedRefreshToken: string,
+  ) {
+    try {
+      await this.userRepository.update(userId, { hashedRefreshToken });
+    } catch {
+      throw new RequestTimeoutException(
+        'Unable to process your request at the moment please try later',
+        { description: 'Error connecting to the database' },
+      );
+    }
+  }
+
+  /**
    * Delegates user creation to CreateUserProvider
    */
   public async createUser(createUserDto: CreateUserDto) {

@@ -5,13 +5,10 @@ import {
   RequestTimeoutException,
   UnauthorizedException,
 } from '@nestjs/common';
-import type { ConfigType } from '@nestjs/config';
-import { JwtService } from '@nestjs/jwt';
 import { UsersService } from '../../users/providers/users.service.js';
 import { SignInDto } from '../dtos/signin.dto.js';
-import jwtConfig from '../config/jwt.config.js';
+import { GenerateTokensProvider } from './generate-tokens.provider.js';
 import { HashingProvider } from './hashing.provider.js';
-import { ActiveUserData } from '../interfaces/active-user-data.interface.js';
 
 /**
  * Helper wrapper type to avoid circular ESM metadata issues with forwardRef
@@ -32,10 +29,7 @@ export class SignInProvider {
 
     private readonly hashingProvider: HashingProvider,
 
-    private readonly jwtService: JwtService,
-
-    @Inject(jwtConfig.KEY)
-    private readonly jwtConfiguration: ConfigType<typeof jwtConfig>,
+    private readonly generateTokensProvider: GenerateTokensProvider,
   ) {}
 
   /**
@@ -61,19 +55,6 @@ export class SignInProvider {
       throw new UnauthorizedException('Incorrect Password');
     }
 
-    const accessToken = await this.jwtService.signAsync(
-      {
-        sub: user.id,
-        email: user.email,
-      } as ActiveUserData,
-      {
-        audience: this.jwtConfiguration.audience,
-        issuer: this.jwtConfiguration.issuer,
-        secret: this.jwtConfiguration.secret,
-        expiresIn: this.jwtConfiguration.accessTokenTtl,
-      },
-    );
-
-    return { accessToken };
+    return await this.generateTokensProvider.generateTokens(user);
   }
 }
