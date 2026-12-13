@@ -45,7 +45,3 @@ Vitest `globals: true`: do not import `describe`/`it`/`expect`. Tests run on Vit
 - Project skills are in `.claude/skills/nestjs*-/SKILL.md` (`nestjs`, `nestjs-feature`, `nestjs-data`, `nestjs-auth`, `nestjs-testing`, `nestjs-production`). Load the matching one before changing that area; refresh with `npx @nestjs/skills add --agent claude`.
 - Prefer first-party packages already in `package.json` (`@nestjs/config`, `@nestjs/typeorm`, `@nestjs/swagger`) over adding alternatives.
 - NestJS Observe is not installed (no `ObserveModule`), so do not assume production telemetry exists. `npx @nestjs/observe link` wires it in if needed.
-
-## Git
-
-- Commit messages must not include a `Co-authored-by` trailer.
