@@ -11,6 +11,7 @@ import { UsersService } from '../../users/providers/users.service.js';
 import { SignInDto } from '../dtos/signin.dto.js';
 import jwtConfig from '../config/jwt.config.js';
 import { HashingProvider } from './hashing.provider.js';
+import { ActiveUserData } from '../interfaces/active-user-data.interface.js';
 
 /**
  * Helper wrapper type to avoid circular ESM metadata issues with forwardRef
@@ -64,7 +65,7 @@ export class SignInProvider {
       {
         sub: user.id,
         email: user.email,
-      },
+      } as ActiveUserData,
       {
         audience: this.jwtConfiguration.audience,
         issuer: this.jwtConfiguration.issuer,

@@ -18,6 +18,7 @@ import {
 } from '@nestjs/swagger';
 import { PostsService } from './providers/posts.service.js';
 import { CreatePostDto } from './dtos/create-post.dto.js';
+import { ActiveUser } from '../auth/decorators/active-user.decorator.js';
 import { GetPostsDto } from './dtos/get-posts.dto.js';
 import { PatchPostDto } from './dtos/patch-post.dto.js';
 
@@ -67,8 +68,11 @@ export class PostsController {
     status: 409,
     description: 'A post with this slug already exists',
   })
-  public createPost(@Body() body: CreatePostDto) {
-    return this.postsService.createPost(body);
+  public createPost(
+    @Body() body: CreatePostDto,
+    @ActiveUser('sub') userId: number,
+  ) {
+    return this.postsService.createPost(body, userId);
   }
 
   /**

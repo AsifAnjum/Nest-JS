@@ -17,8 +17,8 @@ import { PaginationProvider } from '../../common/pagination/providers/pagination
 import { Paginated } from '../../common/pagination/interfaces/paginated.interface.js';
 import { MetaOption } from '../../meta-options/meta-option.entity.js';
 import { TagsService } from '../../tags/providers/tags.service.js';
-import { UsersService } from '../../users/providers/users.service.js';
 import { CreatePostDto } from '../dtos/create-post.dto.js';
+import { CreatePostProvider } from './create-post.provider.js';
 import { GetPostsDto } from '../dtos/get-posts.dto.js';
 import { PatchPostDto } from '../dtos/patch-post.dto.js';
 import { Post } from '../post.entity.js';
@@ -32,9 +32,9 @@ export class PostsService {
    * Injects UsersService, TagsService, PostsRepository, and MetaOptionsRepository
    */
   constructor(
-    private readonly usersService: UsersService,
     private readonly tagsService: TagsService,
     private readonly paginationProvider: PaginationProvider,
+    private readonly createPostProvider: CreatePostProvider,
     @InjectRepository(Post)
     private readonly postsRepository: Repository<Post>,
     @InjectRepository(MetaOption)
@@ -73,47 +73,10 @@ export class PostsService {
   }
 
   /**
-   * Creates a new blog post linked to its author (metaOptions are saved automatically via cascade)
+   * Delegates post creation to CreatePostProvider
    */
-  public async createPost(createPostDto: CreatePostDto) {
-    const author = await this.usersService.findOneById(createPostDto.authorId);
-
-    if (!author) {
-      throw new NotFoundException(
-        `Author with ID ${createPostDto.authorId} not found`,
-      );
-    }
-
-    const tags = createPostDto.tags?.length
-      ? await this.tagsService.findMultipleTags(createPostDto.tags)
-      : [];
-
-    if (
-      createPostDto.tags?.length &&
-      tags.length !== createPostDto.tags.length
-    ) {
-      throw new BadRequestException(
-        'Please check your tag IDs and ensure they are correct',
-      );
-    }
-
-    const post = this.postsRepository.create({
-      ...createPostDto,
-      author,
-      tags,
-    });
-
-    try {
-      return await this.postsRepository.save(post);
-    } catch (error: unknown) {
-      if ((error as { code?: string })?.code === '23505') {
-        throw new ConflictException('A post with this slug already exists');
-      }
-      throw new RequestTimeoutException(
-        'Unable to process your request at the moment please try later',
-        { description: 'Error connecting to the database' },
-      );
-    }
+  public async createPost(createPostDto: CreatePostDto, userId: number) {
+    return await this.createPostProvider.createPost(createPostDto, userId);
   }
 
   /**
