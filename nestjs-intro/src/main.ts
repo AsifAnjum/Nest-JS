@@ -1,4 +1,6 @@
+import { join } from 'node:path';
 import { NestFactory } from '@nestjs/core';
+import type { NestExpressApplication } from '@nestjs/platform-express';
 import { AppModule } from './app.module.js';
 import { ValidationPipe } from '@nestjs/common';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
@@ -7,7 +9,8 @@ import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
  * Bootstraps the NestJS application, global validation pipe, and Swagger docs
  */
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
+  const app = await NestFactory.create<NestExpressApplication>(AppModule);
+  app.useStaticAssets(join(import.meta.dirname, '..', 'public'));
   app.useGlobalPipes(
     new ValidationPipe({
       whitelist: true,
