@@ -1,6 +1,8 @@
 import { forwardRef, Inject, Injectable } from '@nestjs/common';
 import { UsersService } from '../../users/providers/users.service.js';
+import { RefreshTokenDto } from '../dtos/refresh-token.dto.js';
 import { SignInDto } from '../dtos/signin.dto.js';
+import { RefreshTokensProvider } from './refresh-tokens.provider.js';
 import { SignInProvider } from './sign-in.provider.js';
 
 /**
@@ -21,6 +23,8 @@ export class AuthService {
     private readonly usersService: WrapperType<UsersService>,
 
     private readonly signInProvider: SignInProvider,
+
+    private readonly refreshTokensProvider: RefreshTokensProvider,
   ) {}
 
   /**
@@ -28,6 +32,13 @@ export class AuthService {
    */
   public async signIn(signInDto: SignInDto) {
     return await this.signInProvider.signIn(signInDto);
+  }
+
+  /**
+   * Exchanges a valid refresh token for a new token pair
+   */
+  public async refreshTokens(refreshTokenDto: RefreshTokenDto) {
+    return await this.refreshTokensProvider.refreshTokens(refreshTokenDto);
   }
 
   /**

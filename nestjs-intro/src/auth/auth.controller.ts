@@ -1,5 +1,6 @@
 import { Body, Controller, HttpCode, HttpStatus, Post } from '@nestjs/common';
 import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
+import { RefreshTokenDto } from './dtos/refresh-token.dto.js';
 import { SignInDto } from './dtos/signin.dto.js';
 import { AuthService } from './providers/auth.service.js';
 import { Auth } from './decorators/auth.decorator.js';
@@ -29,5 +30,19 @@ export class AuthController {
   @ApiResponse({ status: 404, description: 'User does not exist' })
   public signIn(@Body() signInDto: SignInDto) {
     return this.authService.signIn(signInDto);
+  }
+
+  /**
+   * Exchange a valid refresh token for a new token pair
+   */
+  @Auth(AuthType.None)
+  @Post('refresh-token')
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({ summary: 'Refresh access and refresh tokens' })
+  @ApiResponse({ status: 200, description: 'Tokens refreshed successfully' })
+  @ApiResponse({ status: 400, description: 'Invalid request payload' })
+  @ApiResponse({ status: 401, description: 'Invalid or revoked refresh token' })
+  public refreshTokens(@Body() refreshTokenDto: RefreshTokenDto) {
+    return this.authService.refreshTokens(refreshTokenDto);
   }
 }
